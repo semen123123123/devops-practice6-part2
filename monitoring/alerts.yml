@@ -1,0 +1,11 @@
+groups:
+  - name: application.rules
+    rules:
+      - alert: ApplicationUnavailable
+        expr: probe_success{job="blackbox-http"} == 0
+        for: 20s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Учебное приложение недоступно"
+          description: "HTTP-проверка приложения неуспешна более 20 секунд"
